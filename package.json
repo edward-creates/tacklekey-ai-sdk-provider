@@ -1,0 +1,54 @@
+{
+  "name": "@tacklekey/ai-sdk-provider",
+  "version": "0.1.0",
+  "description": "TackleKey provider for the AI SDK OpenAI-compatible interface",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    ".env.example",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edward-creates/tacklekey-ai-sdk-provider.git"
+  },
+  "homepage": "https://github.com/edward-creates/tacklekey-ai-sdk-provider#readme",
+  "bugs": {
+    "url": "https://github.com/edward-creates/tacklekey-ai-sdk-provider/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsx --test tests/provider.test.mjs",
+    "verify": "npm run test && npm run typecheck && npm run build && node scripts/verify-package.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.29",
+    "ai": "^7.0.59",
+    "zod": "^4.4.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@types/json-schema": "^7.0.15",
+    "@types/node": "^26.2.0",
+    "tsx": "^4.23.12",
+    "typescript": "^7.0.2"
+  }
+}
